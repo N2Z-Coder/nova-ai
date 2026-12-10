@@ -10,29 +10,26 @@ app = FastAPI(title="NOVA AI")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 def get_client():
-    key = os.getenv("OPENAI_API_KEY")
+    key = os.getenv("OPENROUTER_API_KEY")
     if not key:
-        raise HTTPException(
-            status_code=503,
-            detail="OpenAI API key is not configured."
-        )
-    return OpenAI(api_key=key)
+        raise HTTPException(503, "OpenRouter API key missing")
+
+    return OpenAI(
+        api_key=key,
+        base_url="https://openrouter.ai/api/v1"
+    )
 
 class ChatRequest(BaseModel):
     message: str
 
 @app.get("/")
 def home():
-    return {
-        "name": "NOVA AI",
-        "status": "online"
-    }
+    return {"name": "NOVA AI", "status": "online"}
 
 @app.get("/health")
 def health():
@@ -41,31 +38,31 @@ def health():
 @app.post("/api/chat")
 def chat(data: ChatRequest):
     if not data.message.strip():
-        raise HTTPException(400, "Message cannot be empty.")
+        raise HTTPException(400, "Message cannot be empty")
 
     try:
         client = get_client()
 
-        response = client.responses.create(
-            model="gpt-5.5",
-            instructions=(
-                "You are NOVA AI, a helpful and friendly AI assistant. "
-                "Reply clearly in the user's language."
-            ),
-            input=data.message
+        response = client.chat.completions.create(
+            model="openrouter/free",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are NOVA AI. Reply helpfully in the user's language."
+                },
+                {
+                    "role": "user",
+                    "content": data.message
+                }
+            ]
         )
 
-        return {"reply": response.output_text}
+        return {
+            "reply": response.choices[0].message.content
+        }
 
     except HTTPException:
         raise
-    
     except Exception as e:
-        print(
-            f"OPENAI ERROR: {type(e).__name__}: {e}",
-            flush=True
-        )
-        raise HTTPException(
-            status_code=502,
-            detail="OpenAI request failed. Check Render logs."
-        )
+        print(f"OPENROUTER ERROR: {type(e).__name__}: {e}", flush=True)
+        raise HTTPException(502, "OpenRouter request failed")
