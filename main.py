@@ -59,8 +59,13 @@ def chat(data: ChatRequest):
 
     except HTTPException:
         raise
-    except Exception:
+    
+    except Exception as e:
+        print(
+            f"OPENAI ERROR: {type(e).__name__}: {e}",
+            flush=True
+        )
         raise HTTPException(
-            status_code=500,
-            detail="AI request failed. Please try again."
+            status_code=502,
+            detail="OpenAI request failed. Check Render logs."
         )
