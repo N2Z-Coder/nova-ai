@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d48">
+<title>NOVA AI — Creative Workspace</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="glow-bg"></div>
+
+<div class="app-shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-symbol">N</div>
+    <div>
+      <h2>NOVA AI</h2>
+      <span>IMAGINE · CREATE · BUILD</span>
+    </div>
+  </div>
+
+  <button class="new-chat-btn" id="newChat">
+    <span>➤</span> New Chat
+  </button>
+
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="historySearch" placeholder="Search here...">
+    <small>⌘ K</small>
+  </div>
+
+  <div class="side-label">WORKSPACE</div>
+
+  <nav class="side-nav">
+    <button class="nav active" data-page="chat">
+      <span class="nav-icon">⌂</span> AI Chat
+    </button>
+    <button class="nav" data-page="image">
+      <span class="nav-icon">▧</span> Image Studio
+    </button>
+    <button class="nav" data-page="video">
+      <span class="nav-icon">▷</span> Video Studio
+    </button>
+    <button class="nav" data-page="writing">
+      <span class="nav-icon">✎</span> AI Writing
+    </button>
+    <button class="nav" data-page="code">
+      <span class="nav-icon">⌘</span> Code Assistant
+    </button>
+    <button class="nav" data-page="music">
+      <span class="nav-icon">♫</span> Music Studio
+    </button>
+  </nav>
+
+  <div class="recent-heading">
+    <span>RECENT CHATS</span>
+    <button id="clearHistory">Clear All</button>
+  </div>
+
+  <div class="chat-history" id="chatHistory">
+    <button class="history-item">☏ Welcome to NOVA AI</button>
+  </div>
+
+  <div class="premium-mini">
+    <div class="premium-crown">👑</div>
+    <div>
+      <strong>Upgrade to Premium</strong>
+      <span>Unlock more features</span>
+    </div>
+    <span class="premium-arrow">›</span>
+  </div>
+
+  <div class="user-profile">
+    <div class="avatar">N</div>
+    <div class="user-info">
+      <strong>N User</strong>
+      <span>● Free Plan</span>
+    </div>
+    <button class="profile-arrow">›</button>
+  </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="mobile-menu" id="menuBtn">☰</button>
+
+    <div class="topbar-right">
+      <button class="top-icon" id="themeBtn">☼</button>
+      <button class="top-icon notification" id="notificationBtn">
+        ♧ <span>3</span>
+      </button>
+      <button class="user-menu">
+        N <span>⌄</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-badge">
+      ✨ Your AI Creative Partner
+    </div>
+
+    <h1>Hello, Creator!</h1>
+
+    <p>Turn your ideas into reality with NOVA AI</p>
+
+    <div class="hero-tags">
+      <span>⚡ Smart Conversations</span>
+      <span>🎨 Creative Content</span>
+      <span>▥ Data Insights</span>
+      <span>🚀 Build & Automate</span>
+    </div>
+
+    <div class="hero-orb">
+      <div class="orb-ring"></div>
+      <div class="orb-ring ring-two"></div>
+      <div class="orb">
+        <span>N</span>
+      </div>
+      <div class="orb-spark">✦</div>
+    </div>
+
+  </section>
+
+  <!-- CONTENT GRID -->
+  <section class="content-grid">
+
+    <!-- CHAT PANEL -->
+    <section class="chat-panel">
+
+      <div class="chat-header">
+        <div class="assistant-info">
+          <div class="assistant-logo">N</div>
+          <div>
+            <strong>NOVA Assistant</strong>
+            <span><i></i> Online</span>
+          </div>
+        </div>
+
+        <div class="chat-header-actions">
+          <button id="searchChat" title="Search">⌕</button>
+          <button id="copyChat" title="Copy">▢</button>
+          <button id="chatOptions" title="More">•••</button>
+        </div>
+      </div>
+
+      <!-- CHAT PAGE -->
+      <section class="page active" id="chat">
+
+        <div class="chat-messages" id="messages">
+
+          <div class="message-row bot-row">
+            <div class="message-avatar">N</div>
+            <div class="message-content">
+              <div class="bubble bot-bubble">
+                <strong>Hey there! 👋</strong><br>
+                Welcome to NOVA AI. I'm ready to help you with anything.
+                What would you like to create today?
+                <small>10:25 PM</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="message-row user-row">
+            <div class="message-content">
+              <div class="bubble user-bubble">
+                Create a beautiful flower
+                <small>10:26 PM ✓✓</small>
+              </div>
+            </div>
+            <div class="user-avatar">N</div>
+          </div>
+
+          <div class="message-row bot-row">
+            <div class="message-avatar">N</div>
+            <div class="message-content">
+              <div class="image-message">
+                <div class="flower-placeholder">
+                  <span>✿</span>
+                  <small>AI IMAGE PREVIEW</small>
+                </div>
+                <p>Here is your beautiful flower! ✨</p>
+                <small>10:26 PM</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- QUICK PROMPTS -->
+        <div class="quick-prompts">
+          <button data-prompt="Generate an image">🎨 Generate image</button>
+          <button data-page="video">🎬 Create video</button>
+          <button data-prompt="Give me creative ideas">💡 Give me ideas</button>
+          <button data-page="code">💻 Write code</button>
+        </div>
+
+        <!-- COMPOSER -->
+        <div class="composer">
+          <button class="attach-btn" id="attachBtn">＋</button>
+          <textarea id="chatInput" rows="1" placeholder="Message NOVA AI..."></textarea>
+          <button class="emoji-btn" id="emojiBtn">☻</button>
+          <button class="mic-btn" id="micBtn">♩</button>
+          <button class="send-btn" id="sendBtn">➤</button>
+        </div>
+
+      </section>
+
+      <!-- IMAGE STUDIO -->
+      <section class="page tool-page" id="image">
+        <div class="tool-title">
+          <div class="tool-symbol">▧</div>
+          <h2>Image Generator</h2>
+          <p>Turn your imagination into stunning visuals.</p>
+        </div>
+        <div class="tool-form">
+          <label>Describe your image</label>
+          <textarea id="imagePrompt" placeholder="A beautiful futuristic flower, cinematic lighting..."></textarea>
+          <button class="gradient-button" id="imageGenerate">✦ Generate Image</button>
+        </div>
+        <div class="tool-result" id="imageResult">Your generated images will appear here.</div>
+      </section>
+
+      <!-- VIDEO STUDIO -->
+      <section class="page tool-page" id="video">
+        <div class="tool-title">
+          <div class="tool-symbol">▷</div>
+          <h2>Video Generator</h2>
+          <p>Bring your stories to life.</p>
+        </div>
+        <div class="tool-form">
+          <label>Describe your video</label>
+          <textarea id="videoPrompt" placeholder="Describe your cinematic video..."></textarea>
+          <button class="gradient-button" id="videoGenerate">▷ Generate Video</button>
+        </div>
+        <div class="tool-result" id="videoResult">Your videos will appear here.</div>
+      </section>
+
+      <!-- WRITING -->
+      <section class="page tool-page" id="writing">
+        <div class="tool-title">
+          <div class="tool-symbol">✎</div>
+          <h2>AI Writer</h2>
+          <p>Create powerful content with NOVA AI.</p>
+        </div>
+        <div class="tool-form">
+          <textarea placeholder="What would you like to write?"></textarea>
+          <button class="gradient-button" data-demo="AI Writer">✦ Create Content</button>
+        </div>
+      </section>
+
+      <!-- CODE -->
+      <section class="page tool-page" id="code">
+        <div class="tool-title">
+          <div class="tool-symbol">⌘</div>
+          <h2>Code Assistant</h2>
+          <p>Build your next big idea.</p>
+        </div>
+        <div class="tool-form">
+          <textarea placeholder="Describe your coding project..."></textarea>
+          <button class="gradient-button" data-demo="Code Assistant">⌘ Generate Code</button>
+        </div>
+      </section>
+
+      <!-- MUSIC -->
+      <section class="page tool-page" id="music">
+        <div class="tool-title">
+          <div class="tool-symbol">♫</div>
+          <h2>Music Studio</h2>
+          <p>Create your own sound.</p>
+        </div>
+        <div class="tool-form">
+          <textarea placeholder="Describe your music idea..."></textarea>
+          <button class="gradient-button" data-demo="Music Studio">♫ Create Music</button>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+
+      <div class="tools-card">
+        <div class="panel-heading">
+          <h3>AI Tools</h3>
+          <button id="viewAll">View All →</button>
+        </div>
+
+        <div class="tools-grid">
+          <button class="tool-card" data-page="image">
+            <span>▧</span>
+            <strong>Image<br>Generator</strong>
+          </button>
+          <button class="tool-card" data-page="video">
+            <span>▷</span>
+            <strong>Video<br>Generator</strong>
+          </button>
+          <button class="tool-card" data-page="writing">
+            <span>✎</span>
+            <strong>AI Writer</strong>
+          </button>
+          <button class="tool-card" data-page="code">
+            <span>⌘</span>
+            <strong>Code<br>Assistant</strong>
+          </button>
+          <button class="tool-card" data-page="music">
+            <span>♫</span>
+            <strong>Music<br>Studio</strong>
+          </button>
+          <button class="tool-card" data-page="chat">
+            <span>▦</span>
+            <strong>More<br>Tools</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- PRO CARD -->
+      <div class="pro-card">
+        <div class="pro-glow"></div>
+        <div class="pro-title">👑 NOVA Pro</div>
+        <p>Get unlimited access<br>to all AI features.</p>
+        <button id="upgradeBtn">Upgrade Now →</button>
+        <div class="pro-crystal">◆</div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-card">
+        <h3>▥ AI Power Stats</h3>
+        <div class="stats-grid">
+          <div>
+            <strong>1M+</strong>
+            <span>Happy Users</span>
+          </div>
+          <div>
+            <strong>99%</strong>
+            <span>Satisfaction</span>
+          </div>
+          <div>
+            <strong>24/7</strong>
+            <span>Always On</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </section>
+
+  <footer class="footer">
+    <span>✦ NOVA AI</span>
+    <span>IMAGINE · CREATE · BUILD</span>
+    <span>© 2026 NOVA AI</span>
+  </footer>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
