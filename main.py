@@ -1,4 +1,5 @@
 
+import uuid
 import os
 import requests
 from fastapi import FastAPI, HTTPException
@@ -21,6 +22,9 @@ class ChatRequest(BaseModel):
 class ImageRequest(BaseModel):
     prompt: str
 
+class VideoRequest(BaseModel):
+    prompt: str
+    
 @app.get("/")
 def home():
     return {
@@ -136,3 +140,128 @@ def generate_image(data: ImageRequest):
             502,
             "Image generation request failed"
         )
+        
+# MAGIC HOUR VIDEO GENERATOR
+
+@app.post("/api/video")
+def generate_video(data: VideoRequest):
+    prompt = data.prompt.strip()
+
+    if not prompt:
+        raise HTTPException(400, "Video prompt is required")
+
+    key = os.getenv("MAGIC_HOUR_API_KEY")
+
+    if not key:
+        raise HTTPException(503, "Magic Hour API key missing")
+
+    try:
+        response = requests.post(
+            "https://api.magichour.ai/v1/text-to-video",
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Idempotency-Key": str(uuid.uuid4())
+            },
+            json={
+                "end_seconds": 5,
+                "aspect_ratio": "9:16",
+                "resolution": "480p",
+                "style": {
+                    "prompt": prompt
+                }
+            },
+            timeout=60
+        )
+
+        result = response.json()
+
+        if not response.ok:
+            print("VIDEO ERROR:", result, flush=True)
+            raise HTTPException(
+                response.status_code,
+                result.get("message", "Video generation failed")
+            )
+
+        return {
+            "id": result.get("id"),
+            "credits_charged": result.get("credits_charged")
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("VIDEO ERROR:", str(e), flush=True)
+        raise HTTPException(502, "Video request failed")
+
+
+@app.get("/api/video/{project_id}")
+def get_video_status(project_id: str):
+    key = os.getenv("MAGIC_HOUR_API_KEY")
+
+    if not key:
+        raise HTTPException(503, "Magic Hour API key missing")
+
+    try:
+        response = requests.get(
+            f"https://api.magichour.ai/v1/video-projects/{project_id}",
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Accept": "application/json"
+            },
+            timeout=30
+        )
+
+        result = response.json()
+
+        if not response.ok:
+            raise HTTPException(
+                response.status_code,
+                result.get("message", "Video status request failed")
+            )
+
+        return {
+            "id": result.get("id"),
+            "status": result.get("status"),
+            "downloads": result.get("downloads", []),
+            "error": result.get("error")
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("VIDEO STATUS ERROR:", str(e), flush=True)
+        raise HTTPException(502, "Could not check video status")
+
+# CHECK MAGIC HOUR FREE CREDITS
+
+@app.get("/api/video/credits")
+def video_credits():
+    key = os.getenv("MAGIC_HOUR_API_KEY")
+
+    if not key:
+        raise HTTPException(503, "Magic Hour API key missing")
+
+    try:
+        response = requests.get(
+            "https://api.magichour.ai/v1/account",
+            headers={"Authorization": f"Bearer {key}"},
+            timeout=30
+        )
+
+        result = response.json()
+
+        if not response.ok:
+            raise HTTPException(502, "Could not check credits")
+
+        return {
+            "tier": result.get("tier"),
+            "credits": result.get("credits"),
+            "auto_reload": result.get("auto_reload")
+        }
+
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(502, "Credit check failed")
