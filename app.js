@@ -331,20 +331,61 @@ $("#micBtn").addEventListener("click", () => {
   recognition.start();
 });
 
-// IMAGE TOOL DEMO
-$("#imageGenerate").addEventListener("click", () => {
+
+// NOVA AI IMAGE GENERATOR
+$("#imageGenerate").addEventListener("click", async () => {
   const prompt = $("#imagePrompt").value.trim();
+  const button = $("#imageGenerate");
+  const result = $("#imageResult");
 
   if (!prompt) {
     toast("Please describe your image first.");
     return;
   }
 
-  $("#imageResult").textContent =
-    "Image generation needs an image AI API connection. Prompt: " + prompt;
+  button.disabled = true;
+  button.textContent = "Generating...";
+  result.textContent = "✨ NOVA AI is creating your image...";
 
-  toast("Image prompt prepared!");
+  try {
+    const response = await fetch(`${API_URL}/api/image`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Image generation failed");
+    }
+
+    if (!data.image) {
+      throw new Error("No image received");
+    }
+
+    const img = document.createElement("img");
+    img.src = data.image;
+    img.alt = prompt;
+    img.style.maxWidth = "100%";
+    img.style.height = "auto";
+    img.style.display = "block";
+    img.style.borderRadius = "12px";
+
+    result.replaceChildren(img);
+    toast("Image generated successfully!");
+
+  } catch (error) {
+    result.textContent = "❌ " + error.message;
+    toast("Image generation failed.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Image";
+  }
 });
+
 
 // VIDEO TOOL DEMO
 $("#videoGenerate").addEventListener("click", () => {
