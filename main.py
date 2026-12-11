@@ -196,7 +196,7 @@ def generate_video(data: VideoRequest):
         raise HTTPException(502, "Video request failed")
 
 
-@app.get("/api/video/{project_id}")
+@app.get("/api/video/status/{project_id}")
 def get_video_status(project_id: str):
     key = os.getenv("MAGIC_HOUR_API_KEY")
 
